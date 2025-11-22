@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevStudent Hub - Free Developer Resources</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #7c3aed;
+      --accent: #06b6d4;
+      --dark: #1e293b;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+      color: var(--light);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--light);
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
+      gap: 0.5rem;
+      width: 300px;
+    }
+
+    .search-bar input {
+      background: transparent;
+      border: none;
+      color: var(--light);
+      width: 100%;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--gray);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4rem 0;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 3rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title i {
+      color: var(--accent);
+    }
+
+    /* Categories */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .category-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .category-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .category-icon i {
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .category-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .category-card p {
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .resource-count {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Resources Grid */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .resource-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .resource-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .resource-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .resource-icon i {
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .resource-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .resource-provider {
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .resource-description {
+      color: var(--gray);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .resource-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .resource-level {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .level-beginner {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+    }
+
+    .level-intermediate {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+    }
+
+    .level-advanced {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    .resource-duration {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .resource-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--light);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Featured Section */
+    .featured-courses {
+      margin-bottom: 3rem;
+    }
+
+    .course-slider {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    .course-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: var(--darker);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Tools Section */
+    .dev-tools {
+      margin-bottom: 3rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tool-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tool-icon {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--darker);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3rem 0 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      color: var(--light);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--gray);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .search-bar {
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .stats {
+        gap: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="#" class="logo">
+          <i class="fas fa-code"></i>
+          DevStudent Hub
+        </a>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#community">Community</a></li>
+        </ul>
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search courses, resources, tools..." id="searchInput">
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Master Development with Free Resources</h1>
+      <p>Curated collection of the best free courses, tutorials, and tools for student developers. Everything you need
+        to launch your tech career.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Free Courses</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Learning Resources</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Development Tools</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Categories -->
+      <section class="categories-section">
+        <h2 class="section-title">
+          <i class="fas fa-layer-group"></i>
+          Browse by Category
+        </h2>
+        <div class="categories" id="categories">
+          <!-- Categories will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Featured Courses -->
+      <section class="featured-courses" id="courses">
+        <h2 class="section-title">
+          <i class="fas fa-star"></i>
+          Featured Free Courses
+        </h2>
+        <div class="course-slider" id="featuredCourses">
+          <!-- Featured courses will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- All Resources -->
+      <section class="all-resources" id="resources">
+        <h2 class="section-title">
+          <i class="fas fa-book-open"></i>
+          All Learning Resources
+        </h2>
+        <div class="resources-grid" id="resourcesGrid">
+          <!-- Resources will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Developer Tools -->
+      <section class="dev-tools" id="tools">
+        <h2 class="section-title">
+          <i class="fas fa-tools"></i>
+          Essential Developer Tools
+        </h2>
+        <div class="tools-grid" id="toolsGrid">
+          <!-- Tools will be populated by JavaScript -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>DevStudent Hub</h3>
+          <p>Your gateway to free developer education and resources.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#tools">Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#" data-category="web">Web Development</a></li>
+            <li><a href="#" data-category="mobile">Mobile Development</a></li>
+            <li><a href="#" data-category="data">Data Science</a></li>
+            <li><a href="#" data-category="ai">AI & Machine Learning</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Submit Resource</a></li>
+            <li><a href="#">Report Issue</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 DevStudent Hub. All rights reserved. | Made with ❤️ for student developers</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Comprehensive Data for Student Developers with REAL LINKS
+    const resourcesData = {
+      categories: [
+        {
+          id: 'web',
+          name: 'Web Development',
+          icon: 'fas fa-globe',
+          description: 'Full-stack web development courses and resources',
+          count: 156,
+          color: '#2563eb',
+          mainUrl: 'https://www.freecodecamp.org/learn',
+          resources: [
+            {
+              title: 'The Odin Project',
+              provider: 'Open Source',
+              level: 'beginner',
+              duration: 'Full Curriculum',
+              description: 'Full-stack curriculum from basics to advanced concepts',
+              url: 'https://www.theodinproject.com/',
+              icon: 'fas fa-gem',
+              videoUrl: 'https://youtube.com/playlist?list=PLWKjhJtqVAbk2qRZtWSzCIN38JC_NdhW5'
+            },
+            {
+              title: 'Full Stack Open',
+              provider: 'University of Helsinki',
+              level: 'intermediate',
+              duration: '200+ hours',
+              description: 'Modern JavaScript-based web development',
+              url: 'https://fullstackopen.com/en/',
+              icon: 'fas fa-university',
+              videoUrl: 'https://youtube.com/playlist?list=PLumYWZ2x7KK-9YI9GjDBj-6c8V9N5q0dY'
+            },
+            {
+              title: 'JavaScript30',
+              provider: 'Wes Bos',
+              level: 'beginner',
+              duration: '30 days',
+              description: '30 day Vanilla JS coding challenge',
+              url: 'https://javascript30.com/',
+              icon: 'fab fa-js-square',
+              videoUrl: 'https://youtube.com/playlist?list=PLu8EoSxDXHP6CGK4YVJhL_VWetA865GOH'
+            },
+            {
+              title: 'React Tutorial',
+              provider: 'React Official',
+              level: 'beginner',
+              duration: 'Self-paced',
+              description: 'Official React documentation and tutorials',
+              url: 'https://react.dev/learn',
+              icon: 'fab fa-react',
+              videoUrl: 'https://youtube.com/playlist?list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d'
+            },
+            {
+              title: 'Node.js Tutorial',
+              provider: 'freeCodeCamp',
+              level: 'intermediate',
+              duration: '8 hours',
+              description: 'Complete Node.js backend development course',
+              url: 'https://www.freecodecamp.org/news/learn-node-js-full-course/',
+              icon: 'fab fa-node-js',
+              videoUrl: 'https://youtube.com/watch?v=RLtyhwFtXQA'
+            }
+          ]
+        },
+        {
+          id: 'mobile',
+          name: 'Mobile Development',
+          icon: 'fas fa-mobile-alt',
+          description: 'iOS, Android, and cross-platform mobile development',
+          count: 89,
+          color: '#7c3aed',
+          mainUrl: 'https://developer.android.com/courses',
+          resources: [
+            {
+              title: 'Flutter Bootcamp',
+              provider: 'Google',
+              level: 'beginner',
+              duration: '60 hours',
+              description: 'Complete Flutter development course',
+              url: 'https://flutter.dev/learn',
+              icon: 'fab fa-google',
+              videoUrl: 'https://youtube.com/playlist?list=PL4cUxeGkcC9jLYyp2Aoh6hcWuxFDX6PBJ'
+            },
+            {
+              title: 'SwiftUI Tutorials',
+              provider: 'Apple',
+              level: 'beginner',
+              duration: '40 hours',
+              description: 'Official Apple SwiftUI tutorials',
+              url: 'https://developer.apple.com/tutorials/swiftui',
+              icon: 'fab fa-apple',
+              videoUrl: 'https://youtube.com/playlist?list=PL8seg1JPkqgF5wazzCKSq3EEfqt3t8mvA'
+            },
+            {
+              title: 'React Native Tutorial',
+              provider: 'freeCodeCamp',
+              level: 'intermediate',
+              duration: '5 hours',
+              description: 'Build mobile apps with React Native',
+              url: 'https://www.freecodecamp.org/news/react-native-tutorial/',
+              icon: 'fab fa-react',
+              videoUrl: 'https://youtube.com/watch?v=0-S5a0eXPoc'
+            },
+            {
+              title: 'Android Developer Guides',
+              provider: 'Google',
+              level: 'beginner',
+              duration: 'Self-paced',
+              description: 'Official Android development documentation',
+              url: 'https://developer.android.com/guide',
+              icon: 'fab fa-android',
+              videoUrl: 'https://youtube.com/playlist?list=PLknSwrodgQ72X4sKpzf5vT8kY80HKcUSe'
+            }
+          ]
+        },
+        {
+          id: 'data',
+          name: 'Data Science',
+          icon: 'fas fa-chart-bar',
+          description: 'Data analysis, visualization, and machine learning',
+          count: 112,
+          color: '#06b6d4',
+          mainUrl: 'https://www.kaggle.com/learn',
+          resources: [
+            {
+              title: 'Data Science Fundamentals',
+              provider: 'Kaggle',
+              level: 'beginner',
+              duration: '50 hours',
+              description: 'Practical data science courses with competitions',
+              url: 'https://www.kaggle.com/learn',
+              icon: 'fas fa-chart-line',
+              videoUrl: 'https://youtube.com/playlist?list=PLWKjhJtqVAbnqBxcdjVGgT3uVR10bzTEB'
+            },
+            {
+              title: 'Python for Data Science',
+              provider: 'freeCodeCamp',
+              level: 'beginner',
+              duration: '30 hours',
+              description: 'Learn Python, Pandas, NumPy for data analysis',
+              url: 'https://www.freecodecamp.org/learn/python-for-data-science/',
+              icon: 'fab fa-python',
+              videoUrl: 'https://youtube.com/watch?v=LHBE6Q9XlzI'
+            },
+            {
+              title: 'Machine Learning Course',
+              provider: 'Stanford Online',
+              level: 'intermediate',
+              duration: '60 hours',
+              description: 'Andrew Ng machine learning course',
+              url: 'https://www.coursera.org/learn/machine-learning',
+              icon: 'fas fa-brain',
+              videoUrl: 'https://youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU'
+            },
+            {
+              title: 'Data Visualization',
+              provider: 'DataCamp',
+              level: 'beginner',
+              duration: '20 hours',
+              description: 'Learn data visualization with Python and R',
+              url: 'https://www.datacamp.com/courses/data-visualization',
+              icon: 'fas fa-chart-bar',
+              videoUrl: 'https://youtube.com/playlist?list=PLtPIclEQf-3cG31dxSMZ8KTcDG7zYng1j'
+            }
+          ]
+        },
+        {
+          id: 'ai',
+          name: 'AI & Machine Learning',
+          icon: 'fas fa-robot',
+          description: 'Artificial Intelligence and Machine Learning',
+          count: 78,
+          color: '#10b981',
+          mainUrl: 'https://course.fast.ai/',
+          resources: [
+            {
+              title: 'Fast.ai Practical Deep Learning',
+              provider: 'fast.ai',
+              level: 'intermediate',
+              duration: '70 hours',
+              description: 'Practical deep learning for coders',
+              url: 'https://course.fast.ai/',
+              icon: 'fas fa-brain',
+              videoUrl: 'https://youtube.com/playlist?list=PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU'
+            },
+            {
+              title: 'TensorFlow Tutorials',
+              provider: 'Google',
+              level: 'intermediate',
+              duration: 'Self-paced',
+              description: 'Official TensorFlow tutorials and guides',
+              url: 'https://www.tensorflow.org/tutorials',
+              icon: 'fas fa-project-diagram',
+              videoUrl: 'https://youtube.com/playlist?list=PLQY2H8rRoyvzDbLUZkbudP-MFQZwNmU4S'
+            },
+            {
+              title: 'PyTorch Tutorials',
+              provider: 'PyTorch',
+              level: 'intermediate',
+              duration: '40 hours',
+              description: 'Deep learning with PyTorch',
+              url: 'https://pytorch.org/tutorials/',
+              icon: 'fas fa-network-wired',
+              videoUrl: 'https://youtube.com/playlist?list=PLZbbT5o_s2xrfNyHZsM6ufI0iZENK9xgG'
+            },
+            {
+              title: 'AI For Everyone',
+              provider: 'DeepLearning.AI',
+              level: 'beginner',
+              duration: '10 hours',
+              description: 'Non-technical introduction to AI',
+              url: 'https://www.coursera.org/learn/ai-for-everyone',
+              icon: 'fas fa-robot',
+              videoUrl: 'https://youtube.com/playlist?list=PLkDaE6sCZn6FNC6YRfRQc_FbeQrF8BwGI'
+            }
+          ]
+        },
+        {
+          id: 'cloud',
+          name: 'Cloud & DevOps',
+          icon: 'fas fa-cloud',
+          description: 'Cloud platforms and DevOps practices',
+          count: 67,
+          color: '#f59e0b',
+          mainUrl: 'https://aws.amazon.com/training/',
+          resources: [
+            {
+              title: 'AWS Cloud Practitioner',
+              provider: 'Amazon',
+              level: 'beginner',
+              duration: '30 hours',
+              description: 'AWS fundamentals and cloud concepts',
+              url: 'https://aws.amazon.com/training/learn-about/cloud-practitioner/',
+              icon: 'fab fa-aws',
+              videoUrl: 'https://youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa'
+            },
+            {
+              title: 'Docker Mastery',
+              provider: 'Bret Fisher',
+              level: 'intermediate',
+              duration: '15 hours',
+              description: 'Complete Docker and containers course',
+              url: 'https://www.udemy.com/course/docker-mastery/',
+              icon: 'fab fa-docker',
+              videoUrl: 'https://youtube.com/playlist?list=PLhW3qG5bs-L99pQsZ74f-LC-tOEsBp2rK'
+            },
+            {
+              title: 'Kubernetes Tutorial',
+              provider: 'TechWorld with Nana',
+              level: 'intermediate',
+              duration: '8 hours',
+              description: 'Complete Kubernetes course for beginners',
+              url: 'https://www.youtube.com/playlist?list=PLy7NrYWoggjziYQIDorlXjTvvwweTYoNC',
+              icon: 'fas fa-cubes',
+              videoUrl: 'https://youtube.com/playlist?list=PLy7NrYWoggjziYQIDorlXjTvvwweTYoNC'
+            },
+            {
+              title: 'Google Cloud Platform',
+              provider: 'Google',
+              level: 'beginner',
+              duration: '25 hours',
+              description: 'GCP fundamentals and services',
+              url: 'https://cloud.google.com/training',
+              icon: 'fab fa-google',
+              videoUrl: 'https://youtube.com/playlist?list=PLIivdWyY5sqJwq_pgLJ_11Vns0_5iAGOS'
+            }
+          ]
+        },
+        {
+          id: 'game',
+          name: 'Game Development',
+          icon: 'fas fa-gamepad',
+          description: 'Game development engines and frameworks',
+          count: 45,
+          color: '#ef4444',
+          mainUrl: 'https://learn.unity.com/',
+          resources: [
+            {
+              title: 'Unity Learn',
+              provider: 'Unity',
+              level: 'beginner',
+              duration: '100+ hours',
+              description: 'Official Unity game development courses',
+              url: 'https://learn.unity.com/',
+              icon: 'fas fa-gamepad',
+              videoUrl: 'https://youtube.com/playlist?list=PLPV2KyIb3jR5QFsefuO2RlAgWEz6EvVi6'
+            },
+            {
+              title: 'Unreal Engine Tutorials',
+              provider: 'Epic Games',
+              level: 'beginner',
+              duration: '50 hours',
+              description: 'Official Unreal Engine learning path',
+              url: 'https://www.unrealengine.com/en-US/onlinelearning-courses',
+              icon: 'fas fa-vr-cardboard',
+              videoUrl: 'https://youtube.com/playlist?list=PLZlv_N0_O1gYup-gvJtMsgJqnEB_dGiM4'
+            },
+            {
+              title: 'Godot Engine Course',
+              provider: 'GDQuest',
+              level: 'beginner',
+              duration: '20 hours',
+              description: 'Complete Godot game development course',
+              url: 'https://gdquest.mavenseed.com/courses/godot-3-complete-course',
+              icon: 'fas fa-cube',
+              videoUrl: 'https://youtube.com/playlist?list=PLhqJJNjsQ7KFk7OXU36WwZ1Vk1yB-93p9'
+            },
+            {
+              title: 'Web Game Development',
+              provider: 'Mozilla',
+              level: 'intermediate',
+              duration: '15 hours',
+              description: 'Game development with HTML5 and JavaScript',
+              url: 'https://developer.mozilla.org/en-US/docs/Games',
+              icon: 'fas fa-globe',
+              videoUrl: 'https://youtube.com/playlist?list=PLYElE_rzEw_sowQGjRdvwh9eAEf62tZ2k'
+            }
+          ]
+        }
+      ],
+
+      featuredCourses: [
+        {
+          title: 'Complete Web Developer Bootcamp',
+          provider: 'freeCodeCamp',
+          level: 'beginner',
+          duration: '300+ hours',
+          description: 'Learn HTML, CSS, JavaScript, React, Node.js, and more',
+          url: 'https://www.freecodecamp.org/learn',
+          icon: 'fas fa-laptop-code',
+          badge: 'Most Popular',
+          videoUrl: 'https://youtube.com/playlist?list=PLWKjhJtqVAbk2qRZtWSzCIN38JC_NdhW5'
+        },
+        {
+          title: 'Machine Learning Specialization',
+          provider: 'Coursera (Stanford)',
+          level: 'intermediate',
+          duration: '120 hours',
+          description: 'Andrew Ng\'s famous ML course, now available for free',
+          url: 'https://www.coursera.org/specializations/machine-learning-introduction',
+          icon: 'fas fa-brain',
+          badge: 'Free Audit',
+          videoUrl: 'https://youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU'
+        },
+        {
+          title: 'Android Development Masterclass',
+          provider: 'Google Developers',
+          level: 'beginner',
+          duration: '80 hours',
+          description: 'Build Android apps with Kotlin and Jetpack Compose',
+          url: 'https://developer.android.com/courses',
+          icon: 'fas fa-mobile-alt',
+          badge: 'Official',
+          videoUrl: 'https://youtube.com/playlist?list=PLknSwrodgQ72X4sKpzf5vT8kY80HKcUSe'
+        }
+      ],
+
+      tools: [
+        {
+          name: 'VS Code',
+          description: 'Free code editor with extensive extensions',
+          url: 'https://code.visualstudio.com/',
+          icon: 'fas fa-code'
+        },
+        {
+          name: 'GitHub',
+          description: 'Code hosting and collaboration platform',
+          url: 'https://github.com/',
+          icon: 'fab fa-github'
+        },
+        {
+          name: 'Figma',
+          description: 'Collaborative UI/UX design tool',
+          url: 'https://www.figma.com/',
+          icon: 'fas fa-palette'
+        },
+        {
+          name: 'Postman',
+          description: 'API development and testing environment',
+          url: 'https://www.postman.com/',
+          icon: 'fas fa-cloud'
+        },
+        {
+          name: 'MongoDB',
+          description: 'NoSQL database with free tier',
+          url: 'https://www.mongodb.com/',
+          icon: 'fas fa-database'
+        },
+        {
+          name: 'Netlify',
+          description: 'Static site hosting with CI/CD',
+          url: 'https://www.netlify.com/',
+          icon: 'fas fa-rocket'
+        }
+      ]
+    };
+
+    // DOM Elements
+    const categoriesContainer = document.getElementById('categories');
+    const featuredCoursesContainer = document.getElementById('featuredCourses');
+    const resourcesGrid = document.getElementById('resourcesGrid');
+    const toolsGrid = document.getElementById('toolsGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    // Initialize App
+    function initApp() {
+      renderCategories();
+      renderFeaturedCourses();
+      renderAllResources();
+      renderTools();
+      setupEventListeners();
+    }
+
+    // Render Categories with ACTUAL LINKS
+    function renderCategories() {
+      categoriesContainer.innerHTML = resourcesData.categories.map(category => `
+                <a href="${category.mainUrl}" target="_blank" class="category-card" data-category="${category.id}">
+                    <div class="category-icon" style="background: linear-gradient(135deg, ${category.color}, ${category.color}dd)">
+                        <i class="${category.icon}"></i>
+                    </div>
+                    <h3>${category.name}</h3>
+                    <p>${category.description}</p>
+                    <div class="resource-count">${category.count} Resources</div>
+                </a>
+            `).join('');
+    }
+
+    // Render Featured Courses
+    function renderFeaturedCourses() {
+      featuredCoursesContainer.innerHTML = resourcesData.featuredCourses.map(course => `
+                <div class="course-card">
+                    <div class="course-badge">${course.badge}</div>
+                    <div class="resource-header">
+                        <div class="resource-icon">
+                            <i class="${course.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="resource-title">${course.title}</div>
+                            <div class="resource-provider">${course.provider}</div>
+                        </div>
+                    </div>
+                    <p class="resource-description">${course.description}</p>
+                    <div class="resource-meta">
+                        <span class="resource-level level-${course.level}">${course.level}</span>
+                        <span class="resource-duration">${course.duration}</span>
+                    </div>
+                    <div class="resource-actions">
+                        <a href="${course.url}" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-external-link-alt"></i>
+                            Start Learning
+                        </a>
+                        ${course.videoUrl ? `
+                            <a href="${course.videoUrl}" target="_blank" class="btn btn-secondary">
+                                <i class="fab fa-youtube"></i>
+                                Videos
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+    }
+
+    // Render All Resources
+    function renderAllResources(resources = getAllResources()) {
+      resourcesGrid.innerHTML = resources.map(resource => `
+                <div class="resource-card" data-category="${resource.category}">
+                    <div class="resource-header">
+                        <div class="resource-icon">
+                            <i class="${resource.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="resource-title">${resource.title}</div>
+                            <div class="resource-provider">${resource.provider}</div>
+                        </div>
+                    </div>
+                    <p class="resource-description">${resource.description}</p>
+                    <div class="resource-meta">
+                        <span class="resource-level level-${resource.level}">${resource.level}</span>
+                        <span class="resource-duration">${resource.duration}</span>
+                    </div>
+                    <div class="resource-actions">
+                        <a href="${resource.url}" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit
+                        </a>
+                        ${resource.videoUrl ? `
+                            <a href="${resource.videoUrl}" target="_blank" class="btn btn-secondary">
+                                <i class="fab fa-youtube"></i>
+                                Videos
+                            </a>
+                        ` : ''}
+                        <button class="btn btn-secondary save-resource" data-resource='${JSON.stringify(resource).replace(/'/g, "\\'")}'>
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+    }
+
+    // Get all resources from all categories
+    function getAllResources() {
+      let allResources = [];
+      resourcesData.categories.forEach(category => {
+        category.resources.forEach(resource => {
+          allResources.push({
+            ...resource,
+            category: category.id
+          });
+        });
+      });
+      return allResources;
+    }
+
+    // Render Tools
+    function renderTools() {
+      toolsGrid.innerHTML = resourcesData.tools.map(tool => `
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="${tool.icon}"></i>
+                    </div>
+                    <h3>${tool.name}</h3>
+                    <p>${tool.description}</p>
+                    <a href="${tool.url}" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
+                        <i class="fas fa-external-link-alt"></i>
+                        Visit
+                    </a>
+                </div>
+            `).join('');
+    }
+
+    // Setup Event Listeners
+    function setupEventListeners() {
+      // Search functionality
+      searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        filterResources(searchTerm);
+      });
+
+      // Save resource functionality
+      resourcesGrid.addEventListener('click', (e) => {
+        if (e.target.closest('.save-resource')) {
+          const resourceBtn = e.target.closest('.save-resource');
+          const resource = JSON.parse(resourceBtn.dataset.resource);
+          saveResource(resource);
+        }
+      });
+
+      // Footer category links
+      document.querySelectorAll('.footer-links a[data-category]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const category = e.target.dataset.category;
+          filterResourcesByCategory(category);
+          // Scroll to resources section
+          document.getElementById('resources').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // Filter Resources by Category
+    function filterResourcesByCategory(category) {
+      const categoryData = resourcesData.categories.find(c => c.id === category);
+      if (categoryData) {
+        renderAllResources(categoryData.resources.map(resource => ({
+          ...resource,
+          category: category
+        })));
+
+        // Update search input
+        searchInput.value = categoryData.name;
+      }
+    }
+
+    // Filter Resources by Search Term
+    function filterResources(searchTerm) {
+      if (!searchTerm) {
+        renderAllResources();
+        return;
+      }
+
+      const filtered = getAllResources().filter(resource =>
+        resource.title.toLowerCase().includes(searchTerm) ||
+        resource.provider.toLowerCase().includes(searchTerm) ||
+        resource.description.toLowerCase().includes(searchTerm) ||
+        resource.category.toLowerCase().includes(searchTerm)
+      );
+      renderAllResources(filtered);
+    }
+
+    // Save Resource (localStorage)
+    function saveResource(resource) {
+      let savedResources = JSON.parse(localStorage.getItem('savedResources') || '[]');
+
+      // Check if already saved
+      const alreadySaved = savedResources.some(saved => saved.url === resource.url);
+
+      if (!alreadySaved) {
+        savedResources.push(resource);
+        localStorage.setItem('savedResources', JSON.stringify(savedResources));
+
+        // Show success message
+        showNotification('Resource saved to your collection!');
+      } else {
+        showNotification('Resource already saved!');
+      }
+    }
+
+    // Show Notification
+    function showNotification(message) {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--success);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                z-index: 10000;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+            `;
+      notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+
+      document.body.appendChild(notification);
+
+      // Animate in
+      setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+      }, 100);
+
+      // Remove after 3 seconds
+      setTimeout(() => {
+        notification.style.transform = 'translateX(400px)';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+
+    // Initialize the application
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+
+</html>
